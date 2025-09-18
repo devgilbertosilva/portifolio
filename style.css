@@ -1,0 +1,447 @@
+ :root {
+    --branco: #fff;
+    --preto: #000;
+    --bg-color1: #323b45;
+    --bg-color2: #101623;
+    --container-bg-color: #1E1F24;
+    --header-color1: #2C2E45;
+    --header-color2: #545D70;
+    --link-hover-color: #ffae00;
+    --banner-shadow-color1: #000000;
+    --banner-shadow-color2: #00000000;
+    --box-bg-color: #2b2c44;
+    --btn-color1: #449225;
+    --btn-color2: #c1ffa8;
+    --bar-color1: #787f9a;
+    --bar-color2: #ffae00;
+}
+
+body {
+    display: flex;
+    justify-content: space-around;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color1);
+    background: linear-gradient(180deg, var(--bg-color1) 0%, var(--bg-color2) 100%);
+    color: var(--branco);
+    font-family: "Roboto", sans-serif;
+    letter-spacing: 2px;
+    overflow-x: hidden;
+}
+
+#container {
+    background-color: var(--container-bg-color);
+    max-width: 1280px;
+    margin: 50px;
+    min-height: calc(100vh - 100px);
+    box-shadow: -10px 10px 40px var(--preto);
+    flex: 1;
+}
+
+header {
+    background-color: var(--bg-color1);
+    background: linear-gradient(90deg, var(--header-color1) 0%, var(--header-color2) 100%);
+}
+
+nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+nav > img {
+    align-self: flex-start;
+    margin: 10px 3vw;
+}
+
+nav > ul {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 5vw;
+}
+
+nav > ul > li {
+    text-decoration: none;
+    display: inline;
+}
+
+a {
+    color: var(--branco);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--link-hover-color);
+}
+
+#banner {
+    position: relative; /* necessário para posicionar o shadow */
+    height: 60vh;
+    min-height: 300px;
+    max-height: 600px;
+    background-image: url("images/banner.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: flex-end;
+    padding: 40px;
+    overflow: hidden;
+}
+
+#banner-shadow {
+    position: absolute; /* posiciona sobre o banner */
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50%; /* metade inferior */
+    background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0)); /* gradiente do preto para transparente */
+    pointer-events: none; /* não bloqueia cliques */
+    z-index: 1; /* abaixo do h1 */
+}
+
+#banner h1 {
+    position: relative;
+    z-index: 2; /* acima da sombra */
+    color: var(--branco);
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    text-transform: uppercase;
+}
+
+
+#info {
+    display: flex;
+    justify-content: space-between;
+}
+
+#sobre {
+    flex: 1;
+}
+
+div.title {
+    background: linear-gradient(90deg, var(--banner-shadow-color1) 0%, var(--banner-shadow-color2) 100%);
+    font-size: 36px;
+    padding: 10px 30px;
+    margin: 0 0 20px 0;
+}
+
+#sobre p {
+    margin: 30px;
+}
+
+p {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    font-weight: lighter;
+    line-height: 1.5;
+}
+
+#habilidades {
+    flex: 1;
+    margin-right: 30px;
+    margin-top: -180px;
+    z-index: 100;
+}
+
+#social {
+    display: flex;
+}
+
+#social img {
+    width: 50px;
+    padding: 10px 0 0 30px;
+    transition: width 100ms;
+}
+
+#social img:hover {
+    width: 55px;
+}
+
+#resume {
+    padding: 20px;
+    background: var(--box-bg-color);
+    border-radius: 10px;
+}
+
+h3 {
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+}
+
+#resume h3 {
+    margin-top: 0;
+    padding: 0;
+}
+
+#resume a,
+input[type="submit"] {
+    text-transform: uppercase;
+    background-color: var(--btn-color1);
+    color: var(--branco);
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 500ms ease-in-out;
+}
+
+#resume a:hover,
+input[type="submit"]:hover {
+    background-color: var(--btn-color2);
+    color: var(--btn-color1);
+}
+
+#habilidades > h3 {
+    padding-left: 20px;
+}
+
+#habilidades .tecnologias {
+    margin: 20px 0;
+    padding: 20px;
+    background-color: var(--box-bg-color);
+    border-radius: 10px;
+    display: flex;
+    justify-content: stretch;
+    align-items: center;
+    gap: 20px;
+}
+
+.tecnologias img {
+    width: 50px;
+    height: 50px;
+}
+
+.tecnologias > div {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.tecnologias > div > span {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.bar {
+    height: 20px;
+    background-color: var(--bar-color1);
+    border-radius: 10px;
+}
+
+.bar div {
+    height: 20px;
+    background-color: var(--bar-color2);
+    border-radius: 10px;
+}
+
+/* ====== GALERIA DE PROJETOS ====== */
+#galeria_projetos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 colunas */
+    grid-template-rows: repeat(2, auto); /* 2 linhas */
+    gap: 20px;
+    justify-items: center;
+}
+
+#galeria_projetos a {
+    width: 100%;
+    max-width: 350px;
+}
+
+#galeria_projetos > a > img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+    object-fit: cover;
+    margin: 0;
+}
+
+#contato {
+    display: flex;
+    flex-direction: column;
+}
+
+#container_formulario {
+    margin: 20px 0 40px 0;
+    padding: 20px;
+    max-width: 800px;
+    background-color: var(--box-bg-color);
+    border-radius: 10px;
+    align-self: center;
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+input[type="text"],
+textarea {
+    padding: 10px;
+    margin: 10px;
+    border-radius: 10px;
+    border: none;
+    flex: 1 1 100%;
+}
+
+textarea {
+    min-height: 120px;
+    height: auto;
+}
+
+input[type="text"]:nth-child(3n) {
+    flex-basis: 100%;
+}
+
+form div {
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-basis: 100%;
+}
+
+h4 {
+    font-size: 18px;
+    margin: 5px 10px;
+}
+
+#projetos,
+#info {
+    margin-bottom: 40px;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--header-color2);
+}
+
+::-webkit-scrollbar-track {
+    background-color: var(--header-color1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--branco);
+}
+
+/* ====== MEDIA QUERIES ====== */
+@media (max-width: 1000px) {
+    #banner h1 { 
+        font-size: clamp(1.8rem, 5vw, 2.5rem);
+    }
+
+    nav {
+        gap: 0px;
+    }
+
+    nav > ul {
+        gap: 3vw;
+    }
+
+    #galeria_projetos {
+        grid-template-columns: repeat(2, 1fr); /* 2 colunas */
+        grid-template-rows: auto;
+    }
+
+    #galeria_projetos a {
+        max-width: 45%;
+    }
+
+    #container_formulario {
+        max-width: 600px;
+    }
+}
+
+@media (max-width: 767px) {
+    #banner h1 { 
+        font-size: clamp(1.6rem, 6vw, 2rem);
+        position: relative;
+        top: -100px;
+        left: 25px;
+        width: calc(100% - 50px);
+    }
+
+    #info {
+        flex-direction: column;
+    }
+
+    #banner {
+        height: 40vh;
+    }
+
+    nav {
+        flex-direction: row;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        padding: 10px;
+    }
+
+    nav > ul {
+        flex-direction: column;
+        display: none;
+        padding: 0px;
+    }
+
+    nav > ul> li { 
+        font-size: 18px;
+        margin: 10px;
+        text-decoration: none;
+        display: block;
+    }
+
+    nav > ul > li:nth-child(1) { order: 1; }
+    nav > ul > li:nth-child(2) { order: 3; }
+    nav > ul > li:nth-child(3) { order: 2; }
+
+    #habilidades {
+        margin: 20px;
+    }
+
+    #container {
+        margin: 10px;
+    }
+
+    h3,
+    div.title {
+        font-size: 22px;
+    }
+
+    body {
+        letter-spacing: 1px;
+    }
+
+    #container_formulario { 
+        margin: 20px;
+    }
+
+    #galeria_projetos {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #galeria_projetos > a {
+        max-width: 90vw;
+        margin-bottom: 20px;
+    }
+
+    #galeria_projetos > a > img {
+        max-width: 90vw;
+    }
+
+    p {
+        font-size: 16px;
+        line-height: 1.4;
+    }
+
+    #menu-hamburger { 
+        display: block;
+    }
+}
